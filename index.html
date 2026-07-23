@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Versículos que Acalmam — Painel Dark</title>
+  <meta name="description" content="Painel editorial para criar Shorts cristãos com narração, estrutura de retenção e identidade visual consistente." />
+  <style>
+    :root{--navy:#071b36;--gold:#c79a3b;--cream:#fff7e8;--ink:#102038;--card:#ffffffdd;--muted:#60708a}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:linear-gradient(180deg,#f7d8a6,#f7efe3 38%,#dbe7ef);min-height:100vh}
+    header{padding:72px 20px 48px;text-align:center;background:radial-gradient(circle at 50% 0%,#fff9d8 0,#f5d8a8 40%,transparent 72%)}
+    h1{font-family:Georgia,serif;font-size:clamp(40px,7vw,84px);line-height:.95;margin:0;color:var(--navy)}
+    h1 span{display:block;font-family:cursive;font-weight:400;color:var(--gold);font-size:.7em}
+    header p{max-width:760px;margin:24px auto 0;font-size:clamp(17px,2.1vw,23px);line-height:1.5}
+    main{max-width:1180px;margin:auto;padding:24px 20px 80px}
+    .notice{background:#071b36;color:white;border-radius:18px;padding:20px 24px;margin-bottom:24px;line-height:1.55}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+    .card{background:var(--card);border:1px solid #ffffff;border-radius:22px;padding:22px;box-shadow:0 16px 40px #29405a1c;backdrop-filter:blur(10px)}
+    .ref{font-size:13px;font-weight:800;letter-spacing:.09em;color:var(--navy);text-transform:uppercase}
+    .hook{font-size:25px;font-family:Georgia,serif;line-height:1.15;margin:13px 0 10px}
+    .copy{font-size:16px;line-height:1.55;color:#2a3850;min-height:98px}
+    .meta{font-size:13px;color:var(--muted);margin:14px 0}
+    button{width:100%;border:0;border-radius:12px;padding:13px 16px;background:var(--navy);color:white;font-weight:800;cursor:pointer}
+    button:hover{filter:brightness(1.15)}
+    .stop{margin-top:12px;background:#8b3d38}
+    footer{text-align:center;color:#4c5b70;padding:0 20px 35px}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Versículos <span>que Acalmam</span></h1>
+  <p>Base editorial para um canal dark cristão: vídeos curtos, narração calma, mensagem original e abertura criada para segurar a atenção nos primeiros segundos.</p>
+</header>
+<main>
+  <div class="notice"><strong>Estrutura de retenção usada em todos os vídeos:</strong> interrupção emocional → identificação da dor → referência bíblica → aplicação prática → frase de fechamento que incentiva salvar e compartilhar. A narração abaixo é gerada pelo próprio navegador para prototipagem; no vídeo final, use voz licenciada e áudio autorizado.</div>
+  <section class="grid" id="cards"></section>
+  <button class="stop" onclick="speechSynthesis.cancel()">Parar narração</button>
+</main>
+<footer>Projeto editorial • Versículos que Acalmam • Conteúdo autoral e responsável</footer>
+<script>
+const videos=[
+ {r:'Isaías 41:10',h:'Quando o medo disser que você está sozinho…',t:'Lembre-se: Deus permanece perto, fortalece seus passos e sustenta você nos dias em que a coragem parece pequena.',c:'Salve para ouvir novamente quando a ansiedade tentar dominar o seu dia.'},
+ {r:'Josué 1:9',h:'Você não precisa esperar o medo passar para continuar.',t:'Coragem não é ausência de medo. É seguir adiante confiando que Deus acompanha cada passo do caminho.',c:'Compartilhe com alguém que precisa continuar hoje.'},
+ {r:'Salmos 23:4',h:'Até no vale mais escuro existe direção.',t:'Os dias difíceis não anulam a presença de Deus. Há cuidado, proteção e companhia mesmo quando você ainda não enxerga a saída.',c:'Respire fundo e ouça esta mensagem mais uma vez.'},
+ {r:'Salmos 27:1',h:'O medo perde força quando você se lembra de onde vem sua segurança.',t:'Deus pode ser luz para a decisão, força para o caminho e abrigo para o coração cansado.',c:'Escreva “eu confio” como compromisso para este dia.'},
+ {r:'Deuteronômio 31:8',h:'Talvez você esteja com medo do próximo passo.',t:'Você não precisa conhecer todo o caminho. Confie que Deus vai à frente e não abandona você no meio da jornada.',c:'Salve este vídeo antes de seguir.'},
+ {r:'João 14:27',h:'Nem toda paz depende de tudo estar resolvido.',t:'A paz de Cristo pode guardar o coração mesmo enquanto algumas respostas ainda não chegaram.',c:'Envie para alguém que precisa respirar em paz hoje.'},
+ {r:'2 Timóteo 1:7',h:'O medo não precisa comandar suas decisões.',t:'Você recebeu capacidade para agir com força, amor e equilíbrio. Comece pelo próximo passo possível.',c:'Curta para lembrar desta verdade.'},
+ {r:'1 João 4:18',h:'O amor de Deus não alimenta o medo.',t:'Quanto mais o coração descansa no amor, menos espaço sobra para a ameaça controlar seus pensamentos.',c:'Ouça novamente antes de dormir.'},
+ {r:'Filipenses 4:6–7',h:'Quando a mente estiver cheia, transforme preocupação em oração.',t:'Apresente suas necessidades a Deus com sinceridade e gratidão. A paz pode guardar seus pensamentos enquanto você espera.',c:'Salve esta oração para os dias de mente acelerada.'},
+ {r:'Mateus 6:34',h:'Você não precisa viver hoje o peso de amanhã.',t:'Cuide do dia presente. Resolva o que está diante de você e entregue a Deus aquilo que ainda não chegou.',c:'Compartilhe com quem está sofrendo por antecipação.'}
+];
+const root=document.querySelector('#cards');
+videos.forEach((v,i)=>{
+ const el=document.createElement('article'); el.className='card';
+ el.innerHTML=`<div class="ref">${v.r}</div><div class="hook">${v.h}</div><div class="copy">${v.t}</div><div class="meta">Fechamento: ${v.c}</div><button>▶ Ouvir roteiro</button>`;
+ el.querySelector('button').onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`${v.h} ${v.t} ${v.c}`);u.lang='pt-BR';u.rate=.88;u.pitch=.95;speechSynthesis.speak(u)};
+ root.appendChild(el);
+});
+</script>
+</body>
+</html>
